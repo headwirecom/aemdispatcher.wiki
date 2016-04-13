@@ -1,0 +1,1 @@
+adobe aem dispatcher configuration snippets
