@@ -1,0 +1,1 @@
+a basic redirect rule that detects the accept-language and redirects the customer to the homepage of the language
