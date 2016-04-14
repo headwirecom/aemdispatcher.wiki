@@ -1,1 +1,73 @@
-a basic redirect rule that detects the accept-language and redirects the customer to the homepage of the language
+This entry will cover the basics on how to use the Browser's language settings to select the homepage of a multi-language AEM site.
+
+### Requirements
+
+1. Apache and Dispatcher is setup
+2. Multi-language AEM site
+
+### Map Language
+
+This mapping works for a user requesting the landing page by either the default path or the root landing page. Afterwards it is up to the AEM configuration to handle shortened paths (ETC Mapping / Link Rewriting).
+
+#### Rewrite Map
+
+In order to provide a flexible solution we use a **Rewrite Map** text file. The key contains the language taken from the **Accept-Language** header. The value is the target node in the multi-language site. If you for example have a node called **deutsch** then your mapping would be **de deutsch**. For Geometrixx the language and node are the same.
+
+	#
+	# Language Mapping for Browser Language to AEM language node
+	#
+	# Key: language code of the Accept Language of the supported browsers
+	# Value: node name of the language inside AEM
+	#
+	de de
+	fr fr
+	es es
+	it it
+	ja ja
+	zh zh
+
+**Attention**: only list nodes that are available in your site.
+
+**Note**: if you have multiple languages that point to the same node then add multiple entries.
+
+#### Rewrite Setup
+
+We need to prepare the Rewrite Engine to make it work. You can use something like this:
+
+	# Set log level high during development / debugging and then turn it down to whatever is appropriate
+	LogLevel rewrite:trace6
+	
+	# Start Rewrite Engine
+	RewriteEngine On
+
+#### Rewrites
+
+First we need to define the Rewrite Map:
+	
+	# Rewrite Map for the Language to Node map. The 'txt:' indicates that this is a text
+	# based rewrite map. The path afterwards is the path to the map file.
+	RewriteMap languagemap "txt:/etc/apache2/mpc/language-based-dispatcher/language-based-map.txt"
+
+Then we rewrite the landing page for Geometrixx:
+
+	# Handle root landing page
+	#
+	# The Rewrite Cond(ition) is looking for the Accept-Lanague header and if found takes the first
+	# two character which most likely will be the desired language.
+	RewriteCond %{HTTP:Accept-Language} ^(..).*$ [NC]
+	# The 2nd part of the map (|en}) is the default value if no mapping is found (no or unknown language)
+	RewriteRule "^/geometrixx.html$" "/content/geometrixx/${languagemap:%1|en}.html" [PT]
+
+**Attention**: The ^(..).*$ will take the first two character assuming that this is the desired language. In case you need to have more advanced needs then you probably want to take the entire language section (^(.*)) and then use the **prg** Rewrite Map which allows to run scripts instead of a text map. For more info have a look at the (Apache Rewrite Map page)[https://httpd.apache.org/docs/current/rewrite/rewritemap.html].
+
+**Attention**: The |en in the Rewrite Rule (${languagemap:%1|en}) is the default value if not mapping is found. If must be the default node name (here: en).
+
+Now we also need to rewrite the default path:
+
+	# Handle Default path (/)
+	RewriteCond %{HTTP:Accept-Language} ^(..).*$ [NC]
+	RewriteRule "^/$" "/content/geometrixx/${languagemap:%1|en}.html" [PT]
+
+#### Tests
+
+Both path: **http://\<yourdomain>/** and **http://\<yourdomain>/geometrixx.hml** will resolve to the language site of your browser. So without any ETC Mapping or Link Rewriting a German user should be redirected to http://\<yourdomain>/content/geomtrixx/de.html either way.
