@@ -5,6 +5,8 @@ This entry will cover the basics on how to use the Browser's language settings t
 1. Apache and Dispatcher is setup
 2. Multi-language AEM site
 
+In here the language is provide as two-character language code through the **HTTP Header Accept-Lanaguge**. The configuration is done against the out-of-the-box **Geometrixx** site that has sub nodes that matches the language code (/content/geomtrixx/en, /content/geomterixx/fr etc). These sub nodes (en, fr, de etc) are labeled as **language nodes** as they are the root nodes of the multi-language site.
+
 ### Map Language
 
 This mapping works for a user requesting the landing page by either the default path or the root landing page. Afterwards it is up to the AEM configuration to handle shortened paths (ETC Mapping / Link Rewriting).
@@ -29,6 +31,8 @@ In order to provide a flexible solution we use a **Rewrite Map** text file. The 
 **Attention**: only list nodes that are available in your site.
 
 **Note**: if you have multiple languages that point to the same node then add multiple entries.
+
+With that mapping we can support any type of language codes and any name / relative path of language nodes.
 
 #### Rewrite Setup
 
