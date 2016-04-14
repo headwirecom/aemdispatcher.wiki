@@ -58,7 +58,7 @@ Then we rewrite the landing page for Geometrixx:
 	# The 2nd part of the map (|en}) is the default value if no mapping is found (no or unknown language)
 	RewriteRule "^/geometrixx.html$" "/content/geometrixx/${languagemap:%1|en}.html" [PT]
 
-**Attention**: The ^(..).*$ will take the first two character assuming that this is the desired language. In case you need to have more advanced needs then you probably want to take the entire language section (^(.*)) and then use the **prg** Rewrite Map which allows to run scripts instead of a text map. For more info have a look at the (Apache Rewrite Map page)[https://httpd.apache.org/docs/current/rewrite/rewritemap.html].
+**Attention**: The ^(..).*$ will take the first two character assuming that this is the desired language. In case you need to have more advanced needs then you probably want to take the entire language section (^(.*)) and then use the **prg** Rewrite Map which allows to run scripts instead of a text map. For more info have a look at the [Apache Rewrite Map page](https://httpd.apache.org/docs/current/rewrite/rewritemap.html).
 
 **Attention**: The |en in the Rewrite Rule (${languagemap:%1|en}) is the default value if not mapping is found. If must be the default node name (here: en).
 
