@@ -74,7 +74,9 @@ Both path: **http://\<yourdomain>/** and **http://\<yourdomain>/geometrixx.hml**
 
 ### Use a Cookie to Override Browser Settings
 
-Here we use a cookie (aemlanguage) that is if available used to define the language instead of the browser's settings. The Rewrite Condition expects that the cookie contains the node name of the language.
+Here we use a cookie (aemlanguage) that is if available used to define the language instead of the browser's settings. This cookie is not provide by AEM but set ahead of the user using it.
+
+The following Rewrite Condition expects that the cookie contains the node name of the language.
 
 	RewriteCond %{HTTP_COOKIE} aemlanguage=(.*) [NC]
 	RewriteRule "^/geometrixx.html$" "/content/geometrixx/%1.html" [PT]
@@ -83,7 +85,7 @@ Here we use a cookie (aemlanguage) that is if available used to define the langu
 
 **Attention**: this part has to be added **ahead** of the browser's language based handling in order to override it.
 
-**Note**: adjust the cookie name to your liking.
+**Note**: the cookie name is not set by AEM or related to AEM so it can be any name desired as long as its value is the language node name.
 
 #### Use the Rewrite Map
 
@@ -93,5 +95,7 @@ Instead of having the node name in the cookie we could use the same approach as 
 	RewriteRule "^/geometrixx.html$" "/content/geometrixx/${languagemap:%1|en}.html" [PT]
 	RewriteCond %{HTTP_COOKIE} aemlanguage=(.*) [NC]
 	RewriteRule "^/$" "/content/geometrixx/${languagemap:%1|en}.html" [PT]
+
+**Attention**: in this example the cookie contains the **language** used as key in the Rewrite Map and not the language node name as before.
 
 **Note**: the default value of the map will make sure that a page is shown even if no map is found. That said if there is a cookie then the browser language will not be used even if no mapping is found.
