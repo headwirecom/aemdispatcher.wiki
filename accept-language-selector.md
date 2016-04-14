@@ -72,7 +72,7 @@ Now we also need to rewrite the default path:
 
 Both path: **http://\<yourdomain>/** and **http://\<yourdomain>/geometrixx.hml** will resolve to the language site of your browser. So without any ETC Mapping or Link Rewriting a German user should be redirected to http://\<yourdomain>/content/geomtrixx/de.html either way.
 
-### Use a Cookie to override Browser Settings
+### Use a Cookie to Override Browser Settings
 
 Here we use a cookie (aemlanguage) that is if available used to define the language instead of the browser's settings. The Rewrite Condition expects that the cookie contains the node name of the language.
 
@@ -87,7 +87,7 @@ Here we use a cookie (aemlanguage) that is if available used to define the langu
 
 #### Use the Rewrite Map
 
-This is quite simple by just inserting the Rewrite Map rule:
+Instead of having the node name in the cookie we could use the same approach as above and have the language in the cookie. Then we can use the same Rewrite Map rules:
 
 	RewriteCond %{HTTP_COOKIE} aemlanguage=(.*) [NC]
 	RewriteRule "^/geometrixx.html$" "/content/geometrixx/${languagemap:%1|en}.html" [PT]
