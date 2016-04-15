@@ -1,4 +1,4 @@
-This entry will cover the basics on how to use the Browser's language settings to select the homepage of a multi-language AEM site.
+This entry will cover the basics on how to use the Browser's language settings to select the homepage of a multi-language AEM site when the user visits the domain default or project landing page.
 
 ### Requirements
 
