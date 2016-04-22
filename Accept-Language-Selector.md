@@ -103,3 +103,14 @@ Instead of having the node name in the cookie we could use the same approach as 
 **Attention**: in this example the cookie contains the **language** used as key in the Rewrite Map and not the language node name as before.
 
 **Note**: the default value of the map will make sure that a page is shown even if no map is found. That said if there is a cookie then the browser language will not be used even if no mapping is found.
+
+#### Fallbacks
+
+In case there is not language cookie or browser language set the / or /geometrixx.html would fail. For that we added a default mapping:
+
+
+	# Handle No Accept Language
+	RewriteRule "^/geometrixx.html$" "/content/geometrixx/en.html" [PT]
+	RewriteRule "^/$" "/content/geometrixx/en.html" [PT]
+
+With that we can also handle this unlikely case to ensure that the page is still accessible.
